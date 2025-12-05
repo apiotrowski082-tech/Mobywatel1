@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Karta ID – Stylizowana</title>
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0c0f14;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    background: #1a1f29;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.card-header {
+    display: flex;
+    gap: 16px;
+}
+
+.card-header img {
+    width: 120px;
+    height: 160px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #444;
+}
+
+.card-title {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.info-block {
+    margin-top: 20px;
+    font-size: 16px;
+    padding: 15px;
+    background: #11151d;
+    border-radius: 12px;
+}
+
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    background: #3e7bfa;
+    color: white;
+    font-weight: bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- FORMULARZ -->
+    <div id="form-screen">
+        <h2>Uzupełnij dane</h2>
+
+        <input id="name" placeholder="Imię i nazwisko">
+        <input id="idnum" placeholder="Numer identyfikacyjny">
+        <input id="birth" placeholder="Data urodzenia">
+        <input id="photo" type="file" accept="image/*">
+
+        <button onclick="generateCard()">Dalej</button>
+    </div>
+
+    <!-- KARTA -->
+    <div id="card-screen" class="hidden">
+
+        <div class="card">
+            <div class="card-header">
+                <img id="card-photo">
+                <div>
+                    <div class="card-title" id="card-name"></div>
+                    <div id="card-idnum"></div>
+                    <div id="card-birth"></div>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <p>Status: aktywny</p>
+                <p>Ostatnia aktualizacja: dzisiaj</p>
+                <p>ID systemowe: 5429-XX19</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function generateCard() {
+    document.getElementById("card-name").textContent =
+        document.getElementById("name").value;
+
+    document.getElementById("card-idnum").textContent =
+        "Numer ID: " + document.getElementById("idnum").value;
+
+    document.getElementById("card-birth").textContent =
+        "Data urodzenia: " + document.getElementById("birth").value;
+
+    let file = document.getElementById("photo").files[0];
+    let reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById("card-photo").src = e.target.result;
+    }
+    reader.readAsDataURL(file);
+
+    document.getElementById("form-screen").classList.add("hidden");
+    document.getElementById("card-screen").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
